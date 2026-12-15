@@ -146,7 +146,7 @@ $(".f-models").textContent = all.reduce((n, p) => n + p.models, 0);
 $(".f-mods").textContent = all.length;
 
 // Views: a cumulative line that rises on scroll; the total appears once it has finished.
-// shortcut: YouTube gives no daily history, so each step adds a video's current views on its publish date.
+// shortcut: YouTube gives no daily history, so each point adds a video's current views on its publish date.
 const total = posted.reduce((n, p) => n + p.views, 0);
 const asOf = window.VIEWS_AS_OF;
 const t0 = date(posted[0].posted), t1 = date(asOf);
@@ -165,7 +165,7 @@ let cum = 0;
 let line = "M0 100";
 const steps = posted.map((p) => {
   const x = X(p.posted);
-  line += ` H${x} V${Y((cum += p.views))}`;
+  line += ` L${x} ${Y((cum += p.views))}`;
   return { p, x, cum };
 });
 line += " H100";
@@ -211,7 +211,7 @@ steps.forEach(({ p, x, cum: c }, i) => {
   $(".table-view tbody").append(tr);
 });
 plot.append(tip);
-$(".axis-note").textContent = "Each step is one video going live, counted with the views it has today. Hover a point for details, click to jump to the project.";
+$(".axis-note").textContent = "Each point is one video going live, counted with the views it has today. Hover a point for details, click to jump to the project.";
 
 const RISE = 2200;
 const viewsObs = new IntersectionObserver(([e]) => {
