@@ -219,3 +219,37 @@ h1 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); font-weight: 850; line-height: 0.9
   .views-head { opacity: 1; translate: 0 0; }
   .index, .reel { animation: none; }
 }
+
+/* Landing: offer, buttons, steps, band, FAQ */
+.offer { margin: 1.25rem 0 0; font-size: 1.08rem; color: var(--mute); max-width: 34em; border-left: 3px solid var(--red); padding-left: 0.9rem; }
+.offer strong { display: block; color: var(--text); font-size: 1.3rem; font-stretch: 112%; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; }
+.btn, .btn-ghost { font: inherit; font-weight: 700; text-decoration: none; padding: 0.8rem 1.25rem; cursor: pointer; border: 1px solid var(--red); display: inline-block; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.btn { background: var(--red); color: #fff; }
+.btn:hover { background: #c41a13; color: #fff; }
+.btn-ghost { background: none; color: var(--text); border-color: #444; }
+.btn-ghost:hover { border-color: var(--text); color: var(--text); }
+.btn-ghost .hint { color: var(--mute); font-weight: 400; }
+.how { padding: clamp(2rem, 5vw, 3.5rem) var(--pad) clamp(2rem, 5vw, 3rem); border-bottom: 1px solid var(--line); }
+.how > h2, .faq > h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 800; }
+.steps { list-style: none; counter-reset: step; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.steps li { counter-increment: step; background: var(--raise); border-top: 3px solid var(--red); padding: 1.25rem; }
+.steps li::before { content: "0" counter(step); display: block; color: var(--red-text); font-weight: 850; font-size: 1.6rem; font-stretch: 125%; margin-bottom: 0.5rem; }
+.steps h3 { font-size: 1.2rem; }
+.steps p { margin: 0.5rem 0 0; color: var(--mute); }
+.band { margin: clamp(2.5rem, 6vw, 4rem) var(--pad) 0; padding: clamp(1.25rem, 3vw, 2rem); background: linear-gradient(100deg, #2a0402, #120101 60%); border: 1px solid #4a0a06; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.band p { margin: 0; color: var(--mute); font-size: 1.1rem; max-width: 40em; }
+.band strong { color: var(--text); }
+.faq { padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad) 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1rem, 3vw, 3rem); }
+.faq-list { max-width: 44em; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 1rem 2rem 1rem 0; font-weight: 700; font-size: 1.05rem; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0.25rem; color: var(--red-text); font-weight: 850; }
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p { margin: 0 0 1rem; color: var(--mute); }
+.faq details a { color: var(--text); }
+@media (max-width: 760px) {
+  .steps, .faq { grid-template-columns: 1fr; }
+  .contact-quick .mail { padding: 0.4rem 0.7rem; }
+}

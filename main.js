@@ -246,3 +246,9 @@ reel.addEventListener("timeupdate", () => progress.style.setProperty("--p", reel
 
 // Cards and ports are rendered by JS, so honour a #project link after they exist.
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+// Contact: copy Discord name or email (Discord has no link by username; some visitors have no mail app).
+document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = `${b.dataset.label} copied: ${b.dataset.copy}`; }
+  catch { b.textContent = `${b.dataset.label}: ${b.dataset.copy}`; }
+}));
